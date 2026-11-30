@@ -1,5 +1,9 @@
 /* Site-specific pieces built from Lumos tokens, so they follow every theme. */
 
+.post-content .container {
+  padding-inline-start: var(--space-5);
+}
+
 .post-heading {
   display: flex;
   flex-direction: column;
