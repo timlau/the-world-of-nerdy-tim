@@ -1,0 +1,36 @@
+---
+import { SITE_AUTHOR, SITE_NAME } from "@/consts.ts";
+
+interface Props {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+}
+
+const { render = true } = Astro.props;
+---
+
+{render && (
+  <footer class="footer_wrap">
+    <p class="footer_copyright text-style-small">
+      &copy; {new Date().getFullYear()} {SITE_AUTHOR} · {SITE_NAME}
+    </p>
+  </footer>
+)}
+
+<style is:global>
+  @layer components {
+    .footer_wrap {
+      display: flex;
+      justify-content: center;
+      padding: var(--space-6) var(--site-margin);
+      background-color: var(--background);
+      color: var(--text);
+      border-top: var(--border-width) solid var(--border);
+      text-align: center;
+    }
+
+    .footer_copyright {
+      color: var(--text-2);
+    }
+  }
+</style>

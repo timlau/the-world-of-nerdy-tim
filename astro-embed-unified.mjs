@@ -1,5 +1,3 @@
-// @ts-check
-
 import { isUnifiedProcessor } from '@astrojs/markdown-remark';
 import embeds from 'astro-embed/integration';
 

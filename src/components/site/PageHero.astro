@@ -1,0 +1,40 @@
+---
+import type { ImageMetadata } from "astro";
+import Img from "@/components/media/Img.astro";
+
+interface Props {
+  /** An image imported from `src/assets/images`. */
+  image: ImageMetadata;
+  /** Alt text. Omit for decorative images. */
+  alt?: string;
+  /** Load eagerly with a high fetch priority, for above-the-fold heroes. */
+  priority?: boolean;
+  /** Stretch the hero to its container instead of the default text width. */
+  fullWidth?: boolean;
+}
+
+const {
+  image,
+  alt = "",
+  priority = false,
+  fullWidth = false,
+} = Astro.props;
+const width = fullWidth ? image.width : Math.min(image.width, 1020);
+const height = Math.round(width * (image.height / image.width));
+---
+
+<div class:list={["page-hero", fullWidth && "page-hero-full"]}>
+  <Img
+    src={image}
+    alt={alt}
+    width={width}
+    height={height}
+    variant="constrained"
+    sizes={fullWidth
+      ? "(min-width: 72rem) 72rem, 100vw"
+      : "(min-width: 64rem) 64rem, 100vw"}
+    loading={priority ? "eager" : "lazy"}
+    fetchPriority={priority ? "high" : "auto"}
+    class="page-hero_image"
+  />
+</div>

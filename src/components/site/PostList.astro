@@ -1,0 +1,55 @@
+---
+import type { CollectionEntry } from "astro:content";
+import Img from "@/components/media/Img.astro";
+import Heading from "@/components/typography/Heading.astro";
+import Paragraph from "@/components/typography/Paragraph.astro";
+import FormattedDate from "@/components/utility/FormattedDate.astro";
+import TagList from "@/components/site/TagList.astro";
+import { getHeroImage } from "@/utils/heroImages.ts";
+import { url } from "@/utils/paths.ts";
+
+interface Props {
+  posts: CollectionEntry<"blog">[];
+}
+
+const { posts } = Astro.props;
+---
+
+<ul class="post-list">
+  {
+    posts.map((post) => {
+      const thumb = getHeroImage(post.data.heroImage);
+      return (
+        <li class="post-card">
+          <a class="post-card-link" href={url(`blog/${post.id}/`)}>
+            {thumb && (
+              <Img
+                src={thumb}
+                alt=""
+                width={96}
+                height={64}
+                variant="densities"
+                class="post-thumb"
+                loading="lazy"
+              />
+            )}
+            <div class="post-meta">
+              <span class="post-date text-style-small">
+                <FormattedDate date={post.data.pubDate} />
+              </span>
+              <Heading tag="h2" variant="h6">
+                {post.data.title}
+              </Heading>
+            </div>
+            <Paragraph variant="small" class="post-description">
+              {post.data.description}
+            </Paragraph>
+          </a>
+          <div class="post-card-tags">
+            <TagList tags={post.data.tags} variant="plain" />
+          </div>
+        </li>
+      );
+    })
+  }
+</ul>

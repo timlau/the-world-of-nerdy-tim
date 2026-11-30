@@ -1,0 +1,48 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { slotContent } from "@/utils/slots.ts";
+import { url } from "@/utils/paths.ts";
+
+type Props = HTMLAttributes<"a"> & {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+  /** Link destination, relative to the site root. */
+  href: string;
+  /** Also mark the link active on descendant routes. */
+  matchNested?: boolean;
+};
+
+const {
+  render = true,
+  href,
+  matchNested = false,
+  class: className,
+  ...rest
+} = Astro.props;
+
+const base = import.meta.env.BASE_URL.replace(/\/+$/, "");
+const normalize = (path: string) => path.replace(/\/+$/, "") || "/";
+const stripBase = (path: string) =>
+  base && path.startsWith(base) ? path.slice(base.length) : path;
+const current = normalize(stripBase(Astro.url.pathname));
+const target = normalize(stripBase(href));
+const isActive =
+  matchNested && target !== "/"
+    ? current === target || current.startsWith(`${target}/`)
+    : target === current;
+
+const content = await slotContent(Astro.slots);
+---
+
+{render && content && (
+  <li>
+    <a
+      class:list={["nav_link", className]}
+      href={url(href)}
+      aria-current={isActive ? "page" : undefined}
+      {...rest}
+    >
+      <Fragment set:html={content} />
+    </a>
+  </li>
+)}

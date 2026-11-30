@@ -1,0 +1,18 @@
+---
+import type { ImageMetadata } from "astro";
+import PageHero from "@/components/site/PageHero.astro";
+import Section from "@/components/wrapper/Section.astro";
+
+interface Props {
+  /** An image imported from `src/assets/images`. */
+  image: ImageMetadata;
+  /** Alt text. Omit for decorative images. */
+  alt?: string;
+}
+
+const { image, alt = "" } = Astro.props;
+---
+
+<Section class="hero-section" paddingTop="none" paddingBottom="none" gap="0">
+  <PageHero image={image} alt={alt} priority fullWidth />
+</Section>

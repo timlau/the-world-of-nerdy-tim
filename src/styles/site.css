@@ -1,0 +1,271 @@
+/* Site-specific pieces built from Lumos tokens, so they follow every theme. */
+
+.post-heading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.post-heading .heading {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.count {
+  font-variant-numeric: tabular-nums;
+  opacity: 0.7;
+  font-size: 0.85em;
+}
+
+/* Restore bullets for prose lists outside of RichText (e.g. the about page). */
+.layout ul:not(.tag-list, .post-list) {
+  list-style: disc;
+  padding-left: var(--space-4);
+}
+
+.hero-section .page-hero {
+  margin-top: var(--space-4);
+}
+
+.page-hero {
+  width: 100%;
+  max-width: 64rem;
+  margin-inline: auto;
+}
+
+.page-hero-full {
+  max-width: none;
+}
+
+.page-hero_image {
+  object-fit: contain;
+  border-radius: var(--radius-main);
+}
+
+.page-hero-full .page-hero_image {
+  aspect-ratio: 16 / 7;
+  object-fit: cover;
+  object-position: center;
+  border-radius: var(--radius-main);
+}
+
+.home-intro .button-wrapper {
+  margin-top: 0;
+}
+
+.post-list {
+  display: grid;
+  gap: var(--space-4);
+  width: 100%;
+}
+
+.post-card {
+  display: grid;
+  width: 100%;
+  grid-template-columns: 6rem minmax(0, 1fr) auto;
+  grid-template-areas:
+    "thumb meta tags"
+    "desc desc desc";
+  align-items: end;
+  column-gap: var(--space-4);
+  row-gap: var(--space-3);
+  padding: var(--space-5);
+  border-radius: var(--radius-main);
+  background-color: var(--background-2);
+  color: var(--text);
+  text-decoration: none;
+  transition:
+    translate var(--hover-duration) var(--hover-ease),
+    box-shadow var(--hover-duration) var(--hover-ease);
+}
+
+.post-card-link {
+  display: contents;
+  color: var(--text);
+  text-decoration: none;
+}
+
+@media (hover: hover) {
+  .post-card:hover {
+    translate: 0 -0.125rem;
+    box-shadow: 0 0.5rem 1.5rem color-mix(in lab, var(--text) 12%, transparent);
+  }
+}
+
+.post-thumb {
+  grid-area: thumb;
+  flex: none;
+  width: 6rem;
+  height: 4rem;
+  object-fit: cover;
+  border-radius: var(--radius-small);
+}
+
+.post-meta {
+  grid-area: meta;
+  align-self: start;
+  min-width: 0;
+}
+
+.post-meta .heading {
+  margin-top: var(--space-1);
+}
+
+.post-date {
+  color: var(--text-2);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.post-card-tags {
+  grid-area: tags;
+  align-self: start;
+  justify-self: end;
+}
+
+.post-description {
+  grid-area: desc;
+  margin: 0;
+  color: var(--text-2);
+}
+
+@media (width < 48rem) {
+  .post-card {
+    grid-template-columns: 6rem minmax(0, 1fr);
+    grid-template-areas:
+      "thumb meta"
+      "tags tags"
+      "desc desc";
+  }
+
+  .post-card-tags {
+    justify-self: start;
+  }
+}
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.tag-indigo {
+  --tag-bg: var(--tag-indigo-bg);
+  --tag-border: var(--tag-indigo-border);
+  --tag-text: var(--tag-indigo-text);
+}
+.tag-violet {
+  --tag-bg: var(--tag-violet-bg);
+  --tag-border: var(--tag-violet-border);
+  --tag-text: var(--tag-violet-text);
+}
+.tag-teal {
+  --tag-bg: var(--tag-teal-bg);
+  --tag-border: var(--tag-teal-border);
+  --tag-text: var(--tag-teal-text);
+}
+.tag-amber {
+  --tag-bg: var(--tag-amber-bg);
+  --tag-border: var(--tag-amber-border);
+  --tag-text: var(--tag-amber-text);
+}
+.tag-rose {
+  --tag-bg: var(--tag-rose-bg);
+  --tag-border: var(--tag-rose-border);
+  --tag-text: var(--tag-rose-text);
+}
+.tag-lime {
+  --tag-bg: var(--tag-lime-bg);
+  --tag-border: var(--tag-lime-border);
+  --tag-text: var(--tag-lime-text);
+}
+
+.tag-pill {
+  display: inline-block;
+  padding: 0.15em 0.65em;
+  border: var(--border-width) solid var(--tag-border);
+  border-radius: var(--radius-round);
+  background-color: var(--tag-bg);
+  color: var(--tag-text);
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: var(--text-small);
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  transition:
+    border-color var(--hover-duration) var(--hover-ease),
+    box-shadow var(--hover-duration) var(--hover-ease);
+}
+
+.tag-pill:hover {
+  border-color: var(--tag-text);
+  box-shadow: 0 1px 4px color-mix(in lab, var(--text) 25%, transparent);
+}
+
+.post-card .tag-plain {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background-color: transparent;
+  box-shadow: none;
+}
+
+.post-card .tag-plain:hover {
+  border-color: transparent;
+  box-shadow: none;
+  text-decoration: underline;
+}
+
+/* Markdown articles use the same tokens as the rest of the site. */
+.rich-text code,
+:not(pre) > code {
+  padding: 0.15em 0.35em;
+  border-radius: var(--radius-small);
+  background-color: var(--background-2);
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.9em;
+}
+
+.rich-text pre {
+  overflow-x: auto;
+  padding: var(--space-4);
+  border-radius: var(--radius-main);
+  background-color: var(--background-2);
+}
+
+.rich-text pre code {
+  padding: 0;
+  background-color: transparent;
+}
+
+.rich-text blockquote {
+  font-size: var(--text-large);
+}
+
+.rich-text hr {
+  border: 0;
+  border-top: var(--border-width) solid var(--border);
+}
+
+.rich-text table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.rich-text :is(td, th) {
+  padding: var(--space-2);
+  border-bottom: var(--border-width) solid var(--border);
+  text-align: start;
+}
+
+.rich-text img {
+  border-radius: var(--radius-main);
+}
+
+.rich-text a {
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: var(--link-border-hover);
+  text-underline-offset: 0.2em;
+}

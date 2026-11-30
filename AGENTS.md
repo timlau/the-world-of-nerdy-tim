@@ -8,6 +8,12 @@ astro dev --background
 
 Manage the background server with `astro dev stop`, `astro dev status`, and `astro dev logs`.
 
+## Lumos
+
+This site uses Lumos for Astro. Change theme values in `src/styles/base.css`
+(keep the token names); site-specific component styles live in
+`src/styles/site.css` and use those tokens. See `LUMOS.md` for the file map.
+
 ## Documentation
 
 Full documentation: https://docs.astro.build

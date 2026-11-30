@@ -1,0 +1,28 @@
+---
+import { tagPaletteClass, tagUrl } from "@/utils/tags.ts";
+
+interface Props {
+  tags: string[];
+  /** `plain` removes the pill shape, for use inside post cards. */
+  variant?: "pill" | "plain";
+}
+
+const { tags, variant = "pill" } = Astro.props;
+---
+
+{
+  tags.length > 0 && (
+    <ul class="tag-list">
+      {tags.map((tag) => (
+        <li>
+          <a
+            class:list={["tag-pill", variant === "plain" && "tag-plain", tagPaletteClass(tag)]}
+            href={tagUrl(tag)}
+          >
+            #{tag}
+          </a>
+        </li>
+      ))}
+    </ul>
+  )
+}
